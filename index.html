@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" name="viewport"/>
+<title>MODEDUZONE | Portal</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body data-theme="neon-gold" oncontextmenu="return false;">
+<!-- SPLASH SCREEN -->
+<div id="splash-screen">
+<div class="splash-content">
+<div class="splash-avatar">
+<img alt="Logo" src="https://i.postimg.cc/xdvmqvSS/image-search-1788852293975.png"/>
+</div>
+<div class="splash-brand-title">MODEDUZONE</div>
+<div class="splash-dev-name">Developer By MedxrohitBihar</div>
+</div>
+</div>
+<!-- COMMUNITY MODAL -->
+<div id="popupModal" style="display: none;">
+<div class="modal-card">
+<div class="modal-close-corner" onclick="closePopup()">✕</div>
+<img alt="Logo" class="modal-logo" src="https://i.postimg.cc/xdvmqvSS/image-search-1788852293975.png"/>
+<p class="modal-text">
+                Get instant access to free batches, test series and study updates.
+            </p>
+<div class="modal-buttons">
+<a class="btn-social btn-telegram" href="https://t.me/Study_group_App" target="_blank">
+<i class="fa-brands fa-telegram"></i> Telegram Channel
+                </a>
+<a class="btn-social btn-whatsapp" href="https://whatsapp.com/channel/0029Vb6FhReEquiLz1jNH00o" target="_blank">
+<i class="fa-brands fa-whatsapp"></i> WhatsApp Channel
+                </a>
+<button class="btn-social btn-close-main" onclick="closePopup()">Continue</button>
+</div>
+</div>
+</div>
+<!-- SERVER SELECTION MODAL -->
+<div id="serverModal">
+<div class="modal-card">
+<div class="modal-close-corner" onclick="closeServerModal()">✕</div>
+<img alt="Logo" class="modal-logo" id="serverModalLogo" src=""/>
+<h3 id="serverModalTitle" style="color:var(--neon-cyan); font-size:15px; margin-bottom:8px;">Select Server</h3>
+<p class="modal-text">Please choose a server to open this app:</p>
+<div class="modal-buttons" id="serverButtonsList"></div>
+</div>
+</div>
+<!-- THEME SELECTION MODAL -->
+<div id="themeModal">
+<div class="modal-card" style="max-width: 320px;">
+<div class="modal-close-corner" onclick="closeThemeModal()">✕</div>
+<h3 style="color:var(--neon-cyan); font-size:15px; margin-bottom:4px;"><i class="fa-solid fa-palette"></i> Select Theme</h3>
+<p class="modal-text">Choose your preferred portal style:</p>
+<div class="modal-buttons">
+<button class="theme-option-btn" onclick="setTheme('white')">
+<span class="theme-circle" style="background: #ffffff;"></span>
+<div>
+<div style="font-weight:700; font-size:12px;">White Theme</div>
+<div style="font-size:10px; color:var(--text-secondary);">Clean &amp; Bright Light Mode</div>
+</div>
+</button>
+<button class="theme-option-btn" onclick="setTheme('black')">
+<span class="theme-circle" style="background: #000000;"></span>
+<div>
+<div style="font-weight:700; font-size:12px;">Black Theme</div>
+<div style="font-size:10px; color:var(--text-secondary);">Pure AMOLED Dark Night</div>
+</div>
+</button>
+<button class="theme-option-btn" onclick="setTheme('neon-gold')">
+<span class="theme-circle" style="background: #ffd700;"></span>
+<div>
+<div style="font-weight:700; font-size:12px;">Neon Gold Theme</div>
+<div style="font-size:10px; color:var(--text-secondary);">Default Glassmorphism Theme</div>
+</div>
+</button>
+<button class="theme-option-btn" onclick="setTheme('neon-cyberpunk')">
+<span class="theme-circle" style="background: #ff007f;"></span>
+<div>
+<div style="font-weight:700; font-size:12px;">Neon Cyberpunk</div>
+<div style="font-size:10px; color:var(--text-secondary);">Ultra Modern Cyan/Pink Glow</div>
+</div>
+</button>
+</div>
+</div>
+</div>
+<!-- TOAST NOTIFICATION (TOP) -->
+<div id="toast">Notification</div>
+<!-- MAIN APP -->
+<div class="app-container">
+<!-- HEADER -->
+<div class="brand-header">
+<div class="header-profile">
+<img alt="Logo" class="header-logo" src="https://i.postimg.cc/xdvmqvSS/image-search-1788852293975.png"/>
+<div class="header-titles">
+<h2>MODEDUZONE</h2>
+<p>EDUCATION MUST BE FREE FOR EVERYONE</p>
+</div>
+</div>
+</div>
+<!-- TELEGRAM BANNER -->
+<div class="telegram-banner-box">
+<a class="telegram-banner" href="https://t.me/Study_group_App" target="_blank">
+<div class="tg-left">
+<i class="fa-brands fa-telegram tg-icon"></i>
+<div class="tg-text">
+<h4>Join Our Telegram</h4>
+<p><span class="tg-sub-dot"></span> 73,911 JOINED</p>
+</div>
+</div>
+<i class="fa-solid fa-arrow-right tg-arrow"></i>
+</a>
+</div>
+<div class="header-search">
+<div class="search-box">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input id="searchInput" onkeyup="filterApps()" placeholder="Search platforms or exams..." type="text"/>
+</div>
+</div>
+<div class="section-title">
+<div class="title-with-dot">
+<span class="live-dot" id="live-dot-indicator"></span>
+<span id="section-label">All Active App</span>
+</div>
+<span id="header-count" style="color: var(--neon-cyan);">0 Available</span>
+</div>
+<!-- ACTIVE APPS TAB -->
+<div class="app-list" id="tab-active"></div>
+<!-- FAVORITES TAB -->
+<div class="app-list hidden" id="tab-favorites"></div>
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+<button class="nav-item active" id="nav-active" onclick="switchTab('active', this)">
+<i class="fa-solid fa-layer-group"></i>
+<span>Active</span>
+</button>
+<button class="nav-item" id="nav-favorites" onclick="switchTab('favorites', this)">
+<i class="fa-solid fa-heart"></i>
+<span>Favorites</span>
+</button>
+<button class="nav-item" onclick="openThemeModal()">
+<i class="fa-solid fa-palette"></i>
+<span>Theme</span>
+</button>
+</nav>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
